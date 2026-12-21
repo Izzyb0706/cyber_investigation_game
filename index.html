@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,120 +9,223 @@
 </head>
 <body>
 
-  <!--The Top of the site-->
-  <header class="topbar">
-    <div class="brand"><span class="brand-mark">⌁</span><div><strong>CYBER INVESTIGATION</strong><small>DIGITAL FORENSICS SIMULATOR</small></div></div>
-    <div class="top-status"><span class="pulse"></span> SIMULATION ONLINE <span id="clock">CASE 001</span></div>
-  </header>
+  <!--Top Navigation Bar-->
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">⌁</span>
+    <div>
+      <strong>CYBER INVESTIGATION</strong>
+      <small>DIGITAL FORENSICS SIMULATOR</small>
+    </div>
+  </div>
 
-  <main class="layout">
-    <aside class="sidebar panel">
-      <div class="profile">
-        <div class="avatar">D</div>
-        <div><strong>DETECTIVE</strong><small>Junior Analyst</small></div>
+  <!--Status Bar-->
+  <div class="top-status">
+    <span class="pulse"></span>
+    SIMULATION ONLINE
+    <span id="clock">CASE 001</span>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!--SideBar-->
+  <aside class="sidebar panel">
+    <div class="profile">
+      <div class="avatar">D</div>
+      <div>
+        <strong>DETECTIVE</strong>
+        <small>Junior Analyst</small>
       </div>
+    </div>
 
-      <!-- Score-->
-      <div class="score-card">
-        <small>INVESTIGATION SCORE</small>
-        <strong id="score">000</strong>
-        <div class="progress"><span id="progressFill"></span></div>
-        <small id="progressText">0 / 4 evidence items</small>
+    <!--Score Card-->
+    <div class="score-card">
+      <small>INVESTIGATION SCORE</small>
+      <strong id="score">000</strong>
+      <div class="progress">
+        <span id="progressFill"></span>
       </div>
+      <small id="progressText">0 evidence items collected</small>
+    </div>
 
+    <!--Case file list-->
+    <h3>CASE FILES</h3>
+    <div id="caseList" class="case-list"></div>
 
-      <h3>CASE FILES</h3>
-      <div id="caseList" class="case-list"></div>
-      <div class="side-note"><span class="pulse"></span> TRAINING ENVIRONMENT<br><small>All systems and addresses are fictional.</small></div>
-    </aside>
+    <div class="side-note">
+      <span class="pulse"></span>
+      TRAINING ENVIRONMENT
+      <br>
+      <small>All systems and addresses are fictional.</small>
+    </div>
+  </aside>
 
-    <section class="main-column">
-      <section class="case-heading panel">
-        <div>
-          <div class="eyebrow">ACTIVE INVESTIGATION <span id="caseNumber">/ CASE 001</span></div>
-          <h1 id="caseTitle">The System Breach</h1>
-          <p id="caseIntro">An unknown user accessed Northstar Analytics' internal server. Determine which employee account was compromised and identify the person responsible.</p>
+  <section class="main-column">
+
+    <section class="case-heading panel">
+      <div>
+        <div class="eyebrow">
+          ACTIVE INVESTIGATION
+          <span id="caseNumber">/ CASE 001</span>
         </div>
-        <div class="difficulty" id="difficulty">BEGINNER</div>
-      </section>
-
-      <section class="terminal-panel panel">
-        <div class="panel-heading">
-          <div><span class="terminal-icon">▣</span><strong>INVESTIGATION TERMINAL</strong></div>
-          
-          <span class="mini-status">● CONNECTED TO SIMULATED LAB</span>
-        </div>
-        <div id="terminalOutput" class="terminal-output" aria-live="polite">
-<span class="muted">CYBER INVESTIGATION OS v1.0</span>
-        Welcome, Detective.
-        You are connected to a fictional training network.
-T       ype <b>help</b> to see available commands.
-        </div>
-
-        <form id="commandForm" class="command-line">
-          <label for="commandInput">analyst@lab:~$</label>
-          <input id="commandInput" autocomplete="off" spellcheck="false" placeholder="Type a command..." />
-          <button type="submit">RUN ↵</button>
-        </form>
-
-       <!-- Commands -->
-        <div class="quick-commands">
-          <span>QUICK COMMANDS</span>
-          <button data-command="help">help</button>
-          <button data-command="scan network">scan network</button>
-          <button data-command="view logs">view logs</button>
-          <button data-command="check accounts">check accounts</button>
-        </div>
-      </section>
-
-      <section class="dashboard-grid">
-        <section class="panel subpanel">
-          <div class="panel-heading"><strong>NETWORK MAP</strong><span class="tag">SIMULATED</span></div>
-          <div id="networkMap" class="network-map">
-            <div class="network-node server"><span>▣</span><b>MAIN SERVER</b><small>10.0.0.10</small></div>
-            <div class="network-lines"><i></i><i></i><i></i></div>
-            <div class="network-devices">
-              <div class="network-node"><span>▤</span><b>WORKSTATION A</b><small>10.0.0.21</small></div>
-              <div class="network-node suspicious"><span>⚠</span><b>UNKNOWN DEVICE</b><small>10.0.0.77</small></div>
-              <div class="network-node"><span>▤</span><b>WORKSTATION B</b><small>10.0.0.32</small></div>
-            </div>
-          </div>
-          <p class="hint">Use <code>scan network</code> and <code>trace 10.0.0.77</code> in the terminal.</p>
-        </section>
-
-        <section class="panel subpanel">
-          <div class="panel-heading"><strong>EVIDENCE LOCKER</strong><span class="tag" id="evidenceCount">0 FOUND</span></div>
-          <div id="evidenceList" class="evidence-list"><div class="empty-state">No evidence collected yet.<br>Investigate the network to find clues.</div></div>
-        </section>
-      </section>
-
-
-      <!--The Employee Accounts-->
-      <section class="dashboard-grid lower-grid">
-        <section class="panel subpanel">
-          <div class="panel-heading"><strong>EMPLOYEE ACCOUNTS</strong><span class="tag">3 RECORDS</span></div>
-          <div id="accountList" class="account-list">
-            <div class="account-row"><span class="account-avatar">A</span><div><b>Keanu Crocker</b><small>IT Technician · KEANU_IT</small></div><span class="state unknown">UNKNOWN</span></div>
-            <div class="account-row"><span class="account-avatar">S</span><div><b>Thomas Carpenter</b><small>Operations Manager · THOMAS_OPS</small></div><span class="state unknown">UNKNOWN</span></div>
-            <div class="account-row"><span class="account-avatar">M</span><div><b>Jackson Brink</b><small>Security Officer · JACKSON_SEC</small></div><span class="state unknown">UNKNOWN</span></div>
-          </div>
-          <p class="hint">Use <code>check accounts</code> to inspect account activity.</p>
-        </section>
-
-        <section class="panel subpanel accusation-panel">
-          <div class="panel-heading"><strong>FINAL ACCUSATION</strong><span class="tag">REQUIRES EVIDENCE</span></div>
-          <p class="hint">Review the clues, then select who you believe is responsible.</p>
-          <div id="suspectChoices" class="suspect-choices">
-            <button class="suspect-button" data-suspect="Keanu">Keanu Crocker</button>
-            <button class="suspect-button" data-suspect="Thomas">Thomas Carpenter</button>
-            <button class="suspect-button" data-suspect="Jackson">Jackson Brink</button>
-          </div>
-          <div id="caseResult" class="case-result">The case is still open.</div>
-        </section>
-      </section>
-      <footer>CYBER INVESTIGATION · FICTIONAL CYBERSECURITY TRAINING GAME · v1.0</footer>
+        <h1 id="caseTitle">The System Breach</h1>
+        <p id="caseIntro"></p>
+      </div>
+      <div class="difficulty" id="difficulty">BEGINNER</div>
     </section>
-  </main>
-  <script src="script.js"></script>
+
+    <section class="terminal-panel panel">
+
+      <div class="panel-heading">
+        <div>
+          <span class="terminal-icon">▣</span>
+          <strong>INVESTIGATION TERMINAL</strong>
+        </div>
+        <span class="mini-status">● CONNECTED TO SIMULATED LAB</span>
+      </div>
+
+      <!--Terminal intro-->
+      <div id="terminalOutput" class="terminal-output" aria-live="polite">
+        CYBER INVESTIGATION OS v2.0
+        Welcome, Detective.
+        Type help to see available commands.
+      </div>
+
+      <!--Command line -->
+      <form id="commandForm" class="command-line">
+        <label for="commandInput">analyst@lab:~$</label>
+        <input
+          id="commandInput"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Type a command..."
+        >
+
+        <!--Runs the command you put-->
+        <button type="submit">RUN ↵</button>
+      </form>
+
+      <!--QUICK COMMANDS TO USE-->
+      <div class="quick-commands">
+        <span>QUICK COMMANDS</span>
+        <button data-command="help">help</button>
+        <button data-command="scan network">scan network</button>
+        <button data-command="view logs">view logs</button>
+        <button data-command="check accounts">check accounts</button>
+      </div>
+
+    </section>
+
+    <section class="dashboard-grid">
+
+      <!--Network Map-->
+      <section class="panel subpanel">
+        <div class="panel-heading">
+          <strong>NETWORK MAP</strong>
+          <span class="tag">SIMULATED</span>
+        </div>
+
+        <div id="networkMap" class="network-map">
+          <div class="network-node server">
+            <span>▣</span>
+            <b>MAIN SERVER</b>
+            <small>SIMULATED NETWORK</small>
+          </div>
+
+          <div class="network-lines">
+            <i></i><i></i><i></i>
+          </div>
+
+          <div class="network-devices">
+            <div class="network-node">
+              <span>▤</span>
+              <b>WORKSTATION A</b>
+              <small>EMPLOYEE</small>
+            </div>
+
+            <div class="network-node suspicious">
+              <span>⚠</span>
+              <b>FLAGGED DEVICE</b>
+              <small>REVIEW REQUIRED</small>
+            </div>
+
+            <div class="network-node">
+              <span>▤</span>
+              <b>WORKSTATION B</b>
+              <small>EMPLOYEE</small>
+            </div>
+
+          </div>
+        </div>
+
+        <p class="hint">
+          Investigate the network using the terminal commands.
+        </p>
+      </section>
+
+      <section class="panel subpanel">
+        <div class="panel-heading">
+          <strong>EVIDENCE LOCKER</strong>
+          <span class="tag" id="evidenceCount">0 FOUND</span>
+        </div>
+
+        <div id="evidenceList" class="evidence-list">
+          <div class="empty-state">
+            No evidence collected yet.
+            <br>
+            Investigate the network to find clues.
+          </div>
+
+        </div>
+      </section>
+
+    </section>
+
+    <section class="dashboard-grid lower-grid">
+
+      <section class="panel subpanel">
+        <div class="panel-heading">
+          <strong>EMPLOYEE ACCOUNTS</strong>
+          <span class="tag" id="accountCount">3 RECORDS</span>
+        </div>
+
+        <div id="accountList" class="account-list"></div>
+
+        <p class="hint">
+          Use check accounts to inspect employee activity.
+        </p>
+      </section>
+
+      <!--Where you can make your final accusation-->
+      <section class="panel subpanel accusation-panel">
+        <div class="panel-heading">
+          <strong>FINAL ACCUSATION</strong>
+          <span class="tag">REQUIRES EVIDENCE</span>
+        </div>
+
+        <p class="hint">
+          Review your evidence carefully. Incorrect accusations
+          will reduce your score.
+        </p>
+
+        <!--The suspects you can choose from-->
+        <div id="suspectChoices" class="suspect-choices"></div>
+
+        <div id="caseResult" class="case-result">
+          The case is still open.
+        </div>
+      </section>
+
+    </section>
+
+    <footer>
+      CYBER INVESTIGATION · FICTIONAL CYBERSECURITY TRAINING GAME · v2.0
+    </footer>
+
+  </section>
+</main>
+
+<script src="script.js"></script>
 </body>
 </html>
